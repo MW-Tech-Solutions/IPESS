@@ -184,11 +184,118 @@ if ($is_admitted_status) {
 ?>
 
 <style>
-    .status-header { background: #fff; border: 1px solid #e9ecef; border-radius: 14px; padding: 22px 24px; border-left: 6px solid <?php echo $ui['border']; ?>; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
-    .admission-portal-link { word-break: break-all; font-size: 12px; }
-    .admission-steps-box { background: #f8faf9; border: 1px dashed #c8e6c9; border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: #374151; }
-    .btn-check-admission { background: linear-gradient(135deg, #198754 0%, #146c43 100%); border: none; color: #fff !important; transition: transform .15s ease, box-shadow .15s ease; }
-    .btn-check-admission:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(25, 135, 84, 0.28) !important; color: #fff !important; }
+    .status-header {
+        background: #fff;
+        border: 1px solid #e9ecef;
+        border-radius: 16px;
+        padding: 24px 28px;
+        border-left: 6px solid <?php echo $ui['border']; ?>;
+        box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+        overflow: hidden;
+    }
+    .status-header-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 24px;
+    }
+    .status-header-main {
+        display: flex;
+        align-items: flex-start;
+        gap: 18px;
+        min-width: 0;
+    }
+    .status-icon-circle {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        font-size: 1.9rem;
+    }
+    .status-header-copy {
+        min-width: 0;
+        flex: 1;
+    }
+    .admission-steps-box {
+        background: #f4fbf6;
+        border: 1px solid #cdebd7;
+        border-left: 3px solid #198754;
+        border-radius: 10px;
+        padding: 10px 14px;
+        font-size: 13px;
+        line-height: 1.5;
+        color: #2d3748;
+        margin-top: 10px;
+    }
+    .admission-steps-box code {
+        background: #e6f6ec;
+        color: #0f5132;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-weight: 700;
+        font-size: 12.5px;
+    }
+    .status-header-cta {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
+        min-width: 260px;
+    }
+    .btn-check-admission {
+        background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+        border: none;
+        color: #fff !important;
+        padding: 13px 26px;
+        font-size: 14.5px;
+        font-weight: 700;
+        border-radius: 999px;
+        white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        box-shadow: 0 8px 20px rgba(25, 135, 84, 0.24);
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn-check-admission:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 24px rgba(25, 135, 84, 0.34) !important;
+        color: #fff !important;
+    }
+    .admission-portal-link {
+        font-size: 12px;
+        color: #64748b;
+        text-decoration: underline;
+        word-break: break-all;
+        text-align: center;
+    }
+    .admission-portal-link:hover {
+        color: #198754;
+    }
+    @media (max-width: 991.98px) {
+        .status-header { padding: 20px 18px; }
+        .status-header-grid {
+            grid-template-columns: 1fr;
+            gap: 18px;
+        }
+        .status-header-main {
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 12px;
+        }
+        .admission-steps-box { text-align: left; }
+        .status-header-cta {
+            min-width: 0;
+            width: 100%;
+        }
+    }
     
     /* ── Tracking timeline ── */
     .tracking-pipeline { display: flex; align-items: flex-start; justify-content: space-between; position: relative; padding: 0; }
@@ -219,60 +326,62 @@ if ($is_admitted_status) {
 <div class="animate__animated animate__fadeIn pb-5">
 
     <!-- Status Header / Check Admissions List -->
-    <div class="status-header mb-4 d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 text-center text-lg-start">
-        <div class="d-flex flex-column flex-md-row align-items-center">
-            <div class="rounded-circle bg-<?php echo $ui['bg']; ?> bg-opacity-10 p-3 mb-3 mb-md-0 me-md-3 text-<?php echo $ui['color']; ?> flex-shrink-0">
-                <i class="bi <?php echo $ui['icon']; ?> fs-1"></i>
-            </div>
-            <div>
-                <h6 class="text-uppercase text-muted mb-1 fw-bold" style="font-size: 11px; letter-spacing: 1px;"><?php echo htmlspecialchars($ui['eyebrow']); ?></h6>
-                <h3 class="fw-bold mb-1 text-<?php echo $ui['color']; ?>"><?php echo htmlspecialchars($ui['title']); ?></h3>
-                <p class="mb-2 text-muted small"><?php echo htmlspecialchars($ui['msg']); ?></p>
-                <div class="admission-steps-box text-start d-inline-block">
-                    <i class="bi bi-info-circle-fill text-success me-1"></i>
-                    <strong>How to check:</strong> Click <strong>"Click to Check Admissions List"</strong>, then type your Application Number
-                    <?php if (!empty($db_app_number)): ?>
-                        (<code class="fw-bold text-dark"><?php echo htmlspecialchars($db_app_number); ?></code>)
-                    <?php endif; ?>
-                    in the <strong>JAMB Reg. No./Reg No</strong> box and click <strong>Sign in</strong>.
+    <div class="status-header mb-4">
+        <div class="status-header-grid">
+            <div class="status-header-main">
+                <div class="status-icon-circle bg-<?php echo $ui['bg']; ?> bg-opacity-10 text-<?php echo $ui['color']; ?>">
+                    <i class="bi <?php echo $ui['icon']; ?>"></i>
+                </div>
+                <div class="status-header-copy">
+                    <h6 class="text-uppercase text-muted mb-1 fw-bold" style="font-size: 11px; letter-spacing: 1px;"><?php echo htmlspecialchars($ui['eyebrow']); ?></h6>
+                    <h3 class="fw-bold mb-1 text-<?php echo $ui['color']; ?>"><?php echo htmlspecialchars($ui['title']); ?></h3>
+                    <p class="mb-0 text-muted small"><?php echo htmlspecialchars($ui['msg']); ?></p>
+                    <div class="admission-steps-box">
+                        <i class="bi bi-info-circle-fill text-success me-1"></i>
+                        <strong>How to check:</strong> Click <strong>&ldquo;Click to Check Admissions List&rdquo;</strong>, then type your Application Number
+                        <?php if (!empty($db_app_number)): ?>
+                            (<code><?php echo htmlspecialchars($db_app_number); ?></code>)
+                        <?php endif; ?>
+                        in the <strong>JAMB Reg. No./Reg No</strong> box and click <strong>Sign in</strong>.
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div class="d-flex flex-column align-items-center align-items-lg-end gap-2 w-100 w-lg-auto flex-shrink-0">
-            <a class="btn btn-check-admission fw-bold px-4 py-3 shadow-sm rounded-pill w-100 w-md-auto d-inline-flex align-items-center justify-content-center gap-2"
-               href="<?php echo htmlspecialchars($uam_admissions_url); ?>"
-               target="_blank"
-               rel="noopener noreferrer">
-                <i class="bi bi-box-arrow-up-right"></i>
-                <span>Click to Check Admissions List</span>
-            </a>
-            <a href="<?php echo htmlspecialchars($uam_admissions_url); ?>"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="text-muted text-decoration-underline admission-portal-link">
-                <?php echo htmlspecialchars($uam_admissions_url); ?>
-            </a>
+            <div class="status-header-cta">
+                <a class="btn btn-check-admission"
+                   href="<?php echo htmlspecialchars($uam_admissions_url); ?>"
+                   target="_blank"
+                   rel="noopener noreferrer">
+                    <i class="bi bi-box-arrow-up-right"></i>
+                    <span>Click to Check Admissions List</span>
+                </a>
+                <a href="<?php echo htmlspecialchars($uam_admissions_url); ?>"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="admission-portal-link">
+                    <?php echo htmlspecialchars($uam_admissions_url); ?>
+                </a>
 
-            <?php if ($is_admitted): ?>
-                <div class="d-flex flex-column flex-md-row gap-2 w-100 w-md-auto mt-1">
-                    <?php if ($admission_letter_active): ?>
-                    <a class="btn btn-outline-success fw-bold px-3 py-2 shadow-sm rounded-pill"
-                       href="#"
-                       onclick="printSlipBackground('../../helpers/admission-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
-                        <i class="bi bi-download me-1"></i> Admission Letter
-                    </a>
-                    <?php endif; ?>
-                    <?php if ($acceptance_letter_active): ?>
-                    <a class="btn btn-outline-primary fw-bold px-3 py-2 shadow-sm rounded-pill"
-                       href="#"
-                       onclick="printSlipBackground('../../helpers/acceptance-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
-                        <i class="bi bi-file-earmark-check me-1"></i> Acceptance Letter
-                    </a>
-                    <?php endif; ?>
-                </div>
-                <iframe id="printFrame" style="display:none;"></iframe>
-            <?php endif; ?>
+                <?php if ($is_admitted): ?>
+                    <div class="d-flex flex-wrap justify-content-center gap-2 mt-1 w-100">
+                        <?php if ($admission_letter_active): ?>
+                        <a class="btn btn-outline-success btn-sm fw-bold px-3 py-2 rounded-pill"
+                           href="#"
+                           onclick="printSlipBackground('../../helpers/admission-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
+                            <i class="bi bi-download me-1"></i> Admission Letter
+                        </a>
+                        <?php endif; ?>
+                        <?php if ($acceptance_letter_active): ?>
+                        <a class="btn btn-outline-primary btn-sm fw-bold px-3 py-2 rounded-pill"
+                           href="#"
+                           onclick="printSlipBackground('../../helpers/acceptance-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
+                            <i class="bi bi-file-earmark-check me-1"></i> Acceptance Letter
+                        </a>
+                        <?php endif; ?>
+                    </div>
+                    <iframe id="printFrame" style="display:none;"></iframe>
+                <?php endif; ?>
+            </div>
         </div>
     </div>
 
