@@ -150,18 +150,45 @@ $history_stages = [
 ];
 
 // ─── UI config based on overall app status ───────────────────────────────────
-$ui = ['color' => 'primary', 'bg' => 'primary', 'icon' => 'bi-hourglass-split', 'title' => 'Under Review', 'msg' => 'Your application is currently being processed.'];
+$uam_admissions_url = 'https://myportal.uam.edu.ng/applicantLogin';
+$ui = [
+    'color'       => 'success',
+    'border'      => '#198754',
+    'bg'          => 'success',
+    'icon'        => 'bi-mortarboard-fill',
+    'eyebrow'     => 'Admissions List',
+    'title'       => 'Check Admissions List',
+    'msg'         => 'Click the button below to check the admissions list on the JOSTUM (UAM) Portal and type your Application Number to view your admission status.',
+];
 if ($is_admitted_status) {
-    $ui = ['color' => 'success', 'bg' => 'success', 'icon' => 'bi-award-fill', 'title' => 'Admitted', 'msg' => 'Congratulations! Your admission has been approved.'];
+    $ui = [
+        'color'   => 'success',
+        'border'  => '#198754',
+        'bg'      => 'success',
+        'icon'    => 'bi-award-fill',
+        'eyebrow' => 'Admission Status',
+        'title'   => 'Admitted – Check Admissions List',
+        'msg'     => 'Congratulations! Click below to visit the JOSTUM (UAM) Portal and type your Application Number to view your admission details.',
+    ];
 } elseif ($is_rejected_status) {
-    $ui = ['color' => 'danger', 'bg' => 'danger', 'icon' => 'bi-x-circle', 'title' => 'Not Successful', 'msg' => 'We regret to inform you that this application was not successful.'];
-} elseif (strtolower($app_status) === 'submitted') {
-    $ui = ['color' => 'primary', 'bg' => 'primary', 'icon' => 'bi-send-check-fill', 'title' => 'Submitted – Under Review', 'msg' => 'Your application has been submitted and is under review.'];
+    $ui = [
+        'color'   => 'danger',
+        'border'  => '#dc3545',
+        'bg'      => 'danger',
+        'icon'    => 'bi-x-circle',
+        'eyebrow' => 'Current Status',
+        'title'   => 'Not Successful',
+        'msg'     => 'We regret to inform you that this application was not successful. You may still verify on the JOSTUM (UAM) Portal using your Application Number.',
+    ];
 }
 ?>
 
 <style>
-    .status-header { background: #fff; border: 1px solid #e9ecef; border-radius: 14px; padding: 22px 24px; border-left: 6px solid var(--bs-<?php echo $ui['color']; ?>); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .status-header { background: #fff; border: 1px solid #e9ecef; border-radius: 14px; padding: 22px 24px; border-left: 6px solid <?php echo $ui['border']; ?>; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .admission-portal-link { word-break: break-all; font-size: 12px; }
+    .admission-steps-box { background: #f8faf9; border: 1px dashed #c8e6c9; border-radius: 10px; padding: 10px 14px; font-size: 12.5px; color: #374151; }
+    .btn-check-admission { background: linear-gradient(135deg, #198754 0%, #146c43 100%); border: none; color: #fff !important; transition: transform .15s ease, box-shadow .15s ease; }
+    .btn-check-admission:hover { transform: translateY(-1px); box-shadow: 0 6px 18px rgba(25, 135, 84, 0.28) !important; color: #fff !important; }
     
     /* ── Tracking timeline ── */
     .tracking-pipeline { display: flex; align-items: flex-start; justify-content: space-between; position: relative; padding: 0; }
@@ -191,51 +218,80 @@ if ($is_admitted_status) {
 
 <div class="animate__animated animate__fadeIn pb-5">
 
-    <!-- Status Header -->
-    <div class="status-header mb-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 text-center text-md-start">
+    <!-- Status Header / Check Admissions List -->
+    <div class="status-header mb-4 d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3 text-center text-lg-start">
         <div class="d-flex flex-column flex-md-row align-items-center">
-            <div class="rounded-circle bg-<?php echo $ui['bg']; ?> bg-opacity-10 p-3 mb-3 mb-md-0 me-md-3 text-<?php echo $ui['color']; ?>">
+            <div class="rounded-circle bg-<?php echo $ui['bg']; ?> bg-opacity-10 p-3 mb-3 mb-md-0 me-md-3 text-<?php echo $ui['color']; ?> flex-shrink-0">
                 <i class="bi <?php echo $ui['icon']; ?> fs-1"></i>
             </div>
             <div>
-                <h6 class="text-uppercase text-muted mb-1" style="font-size: 11px; letter-spacing: 1px;">Current Status</h6>
+                <h6 class="text-uppercase text-muted mb-1 fw-bold" style="font-size: 11px; letter-spacing: 1px;"><?php echo htmlspecialchars($ui['eyebrow']); ?></h6>
                 <h3 class="fw-bold mb-1 text-<?php echo $ui['color']; ?>"><?php echo htmlspecialchars($ui['title']); ?></h3>
-                <p class="mb-0 text-muted small"><?php echo $ui['msg']; ?></p>
+                <p class="mb-2 text-muted small"><?php echo htmlspecialchars($ui['msg']); ?></p>
+                <div class="admission-steps-box text-start d-inline-block">
+                    <i class="bi bi-info-circle-fill text-success me-1"></i>
+                    <strong>How to check:</strong> Click <strong>"Click to Check Admissions List"</strong>, then type your Application Number
+                    <?php if (!empty($db_app_number)): ?>
+                        (<code class="fw-bold text-dark"><?php echo htmlspecialchars($db_app_number); ?></code>)
+                    <?php endif; ?>
+                    in the <strong>JAMB Reg. No./Reg No</strong> box and click <strong>Sign in</strong>.
+                </div>
             </div>
         </div>
-        
-        <?php if ($is_admitted): ?>
-            <div class="d-flex flex-column flex-md-row gap-2 w-100 w-md-auto">
-                <?php if ($admission_letter_active): ?>
-                <a class="btn btn-success fw-bold px-4 py-3 shadow-sm rounded-pill"
-                   href="#"
-                   onclick="printSlipBackground('../../helpers/admission-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
-                    <i class="bi bi-download me-2"></i> Admission Letter
-                </a>
-                <?php endif; ?>
-                <?php if ($acceptance_letter_active): ?>
-                <a class="btn btn-primary fw-bold px-4 py-3 shadow-sm rounded-pill"
-                   href="#"
-                   onclick="printSlipBackground('../../helpers/acceptance-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
-                    <i class="bi bi-file-earmark-check me-2"></i> Acceptance Letter
-                </a>
-                <?php endif; ?>
-                <?php if (!$admission_letter_active && !$acceptance_letter_active): ?>
-                <span class="btn btn-outline-secondary fw-bold px-4 py-3 shadow-sm rounded-pill disabled">
-                    <i class="bi bi-clock me-2"></i> Letters Not Yet Available
-                </span>
-                <?php endif; ?>
-            </div>
-            <iframe id="printFrame" style="display:none;"></iframe>
-        <?php endif; ?>
+
+        <div class="d-flex flex-column align-items-center align-items-lg-end gap-2 w-100 w-lg-auto flex-shrink-0">
+            <a class="btn btn-check-admission fw-bold px-4 py-3 shadow-sm rounded-pill w-100 w-md-auto d-inline-flex align-items-center justify-content-center gap-2"
+               href="<?php echo htmlspecialchars($uam_admissions_url); ?>"
+               target="_blank"
+               rel="noopener noreferrer">
+                <i class="bi bi-box-arrow-up-right"></i>
+                <span>Click to Check Admissions List</span>
+            </a>
+            <a href="<?php echo htmlspecialchars($uam_admissions_url); ?>"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="text-muted text-decoration-underline admission-portal-link">
+                <?php echo htmlspecialchars($uam_admissions_url); ?>
+            </a>
+
+            <?php if ($is_admitted): ?>
+                <div class="d-flex flex-column flex-md-row gap-2 w-100 w-md-auto mt-1">
+                    <?php if ($admission_letter_active): ?>
+                    <a class="btn btn-outline-success fw-bold px-3 py-2 shadow-sm rounded-pill"
+                       href="#"
+                       onclick="printSlipBackground('../../helpers/admission-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
+                        <i class="bi bi-download me-1"></i> Admission Letter
+                    </a>
+                    <?php endif; ?>
+                    <?php if ($acceptance_letter_active): ?>
+                    <a class="btn btn-outline-primary fw-bold px-3 py-2 shadow-sm rounded-pill"
+                       href="#"
+                       onclick="printSlipBackground('../../helpers/acceptance-letter.php?app_no=<?php echo urlencode($db_app_number); ?>'); return false;">
+                        <i class="bi bi-file-earmark-check me-1"></i> Acceptance Letter
+                    </a>
+                    <?php endif; ?>
+                </div>
+                <iframe id="printFrame" style="display:none;"></iframe>
+            <?php endif; ?>
+        </div>
     </div>
 
     <!-- Application Number & Slip -->
     <div class="row g-3 mb-5">
         <div class="col-12 col-md-6">
-            <div class="p-4 border rounded-3 bg-white h-100 shadow-sm d-flex flex-column justify-content-center">
-                <small class="text-uppercase text-muted fw-bold" style="font-size: 11px;">Application Number</small>
-                <div class="fw-bold fs-3 font-monospace mt-1 text-dark text-break"><?php echo htmlspecialchars($db_app_number ?: 'Generating…'); ?></div>
+            <div class="p-4 border rounded-3 bg-white h-100 shadow-sm d-flex flex-column justify-content-between">
+                <div>
+                    <small class="text-uppercase text-muted fw-bold" style="font-size: 11px;">Application Number</small>
+                    <div id="applicantAppNumber" class="fw-bold fs-3 font-monospace mt-1 text-dark text-break"><?php echo htmlspecialchars($db_app_number ?: 'Generating…'); ?></div>
+                    <small class="text-muted d-block mt-1" style="font-size: 11.5px;">Type this Application Number on the UAM portal to check your admission.</small>
+                </div>
+                <?php if (!empty($db_app_number)): ?>
+                <div class="mt-3">
+                    <button type="button" id="copyAppNoBtn" class="btn btn-outline-success btn-sm fw-semibold px-3 py-2" onclick="copyAppNumber()">
+                        <i class="bi bi-clipboard me-1"></i> Copy Application Number
+                    </button>
+                </div>
+                <?php endif; ?>
             </div>
         </div>
         <div class="col-12 col-md-6">
@@ -326,6 +382,45 @@ if ($is_admitted_status) {
 </div>
 
 <script>
+function copyAppNumber() {
+    const appNoEl = document.getElementById('applicantAppNumber');
+    const btn = document.getElementById('copyAppNoBtn');
+    if (!appNoEl) return;
+    const text = appNoEl.textContent.trim();
+    const markCopied = () => {
+        if (!btn) return;
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="bi bi-check2 me-1"></i> Copied!';
+        btn.classList.remove('btn-outline-success');
+        btn.classList.add('btn-success', 'text-white');
+        setTimeout(() => {
+            btn.innerHTML = orig;
+            btn.classList.remove('btn-success', 'text-white');
+            btn.classList.add('btn-outline-success');
+        }, 2000);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(markCopied).catch(() => {
+            fallbackCopy(text);
+            markCopied();
+        });
+    } else {
+        fallbackCopy(text);
+        markCopied();
+    }
+}
+
+function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+}
+
 function printSlipBackground(url) {
     const toastElement = document.getElementById('pdfToast');
     if (typeof bootstrap !== 'undefined') {

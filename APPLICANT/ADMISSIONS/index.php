@@ -254,12 +254,13 @@ if ($isLoggedInStudent) {
             .process-steps { grid-template-columns: 1fr; }
         }
 
-        /* Notice Modal Popup Styles */
+        /* Stylish Admissions List Modal Popup Styles */
         .notice-modal-overlay {
             position: fixed;
             inset: 0;
-            background: rgba(15, 23, 42, 0.75);
+            background: rgba(15, 23, 42, 0.72);
             backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
             z-index: 1000;
             display: flex;
             align-items: center;
@@ -275,80 +276,307 @@ if ($isLoggedInStudent) {
         }
         .notice-modal {
             background: var(--white);
-            border-top: 5px solid var(--gold-500);
-            max-width: 500px;
+            max-width: 540px;
             width: 100%;
-            border-radius: 4px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
-            transform: scale(0.9);
-            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            border-radius: 16px;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35), 0 0 0 1px rgba(255, 255, 255, 0.15);
+            transform: translateY(20px) scale(0.95);
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
             overflow: hidden;
+            position: relative;
         }
         .notice-modal-overlay.open .notice-modal {
-            transform: scale(1);
+            transform: translateY(0) scale(1);
         }
-        .notice-modal-header {
-            background: #fffbeb;
-            padding: 1.25rem 1.5rem;
-            display: flex;
+        .notice-modal-hero {
+            background: linear-gradient(135deg, #782D32 0%, #521d21 55%, #1d5c33 100%);
+            padding: 1.75rem 1.75rem 1.5rem;
+            color: var(--white);
+            position: relative;
+            text-align: center;
+            border-top: 4px solid var(--gold-500);
+        }
+        .notice-modal-close {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(255, 255, 255, 0.12);
+            color: var(--white);
+            font-size: 0.95rem;
+            display: inline-flex;
             align-items: center;
-            gap: 12px;
-            border-bottom: 1px solid #fef3c7;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
         }
-        .notice-modal-header i {
-            color: #d97706;
-            font-size: 1.5rem;
+        .notice-modal-close:hover {
+            background: rgba(255, 255, 255, 0.24);
+            transform: rotate(90deg);
         }
-        .notice-modal-header h3 {
-            font-family: "Source Sans 3", sans-serif;
-            font-size: 1.15rem;
+        .notice-modal-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: #fde68a;
+            font-size: 0.72rem;
             font-weight: 700;
-            color: #92400e;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 999px;
+            margin-bottom: 0.75rem;
+        }
+        .notice-modal-badge .pulse-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #4ade80;
+            box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+            animation: admissionPulse 1.8s infinite;
+        }
+        @keyframes admissionPulse {
+            0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+        }
+        .notice-modal-icon {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: var(--white);
+            margin: 0 auto 0.75rem;
+        }
+        .notice-modal-hero h3 {
+            font-family: "Merriweather", Georgia, serif;
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: var(--white);
+            margin: 0 0 0.35rem;
+        }
+        .notice-modal-hero p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.88);
             margin: 0;
         }
         .notice-modal-body {
-            padding: 1.75rem 1.5rem;
-            font-size: 1.05rem;
+            padding: 1.4rem 1.65rem 1.25rem;
             color: var(--slate-700);
-            line-height: 1.5;
-            font-weight: 600;
+        }
+        .admission-modal-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            margin-bottom: 1.15rem;
+        }
+        .admission-modal-step {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.7rem 0.9rem;
+            font-size: 0.9rem;
+            line-height: 1.45;
+        }
+        .admission-step-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: #198754;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .admission-modal-step code {
+            background: #ecfdf5;
+            color: #065f46;
+            padding: 1px 6px;
+            border-radius: 4px;
+            font-weight: 700;
+            font-size: 0.82rem;
+        }
+        .admission-modal-notice {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            border-left: 4px solid #d97706;
+            border-radius: 8px;
+            padding: 0.75rem 0.9rem;
+            font-size: 0.84rem;
+            color: #92400e;
+            line-height: 1.45;
+            display: flex;
+            gap: 0.6rem;
+            align-items: flex-start;
+        }
+        .admission-modal-notice i {
+            color: #d97706;
+            margin-top: 3px;
+            flex-shrink: 0;
         }
         .notice-modal-footer {
-            padding: 1rem 1.5rem;
+            padding: 1rem 1.65rem 1.4rem;
             background: #f8fafc;
             border-top: 1px solid var(--slate-200);
             display: flex;
-            justify-content: flex-end;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.65rem;
+        }
+        .admission-cta-btn {
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+            color: var(--white) !important;
+            border: none;
+            padding: 0.9rem 1.4rem;
+            font-size: 0.98rem;
+            font-weight: 700;
+            border-radius: 999px;
+            cursor: pointer;
+            box-shadow: 0 10px 22px rgba(25, 135, 84, 0.28);
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            text-align: center;
+        }
+        .admission-cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 28px rgba(25, 135, 84, 0.36);
+        }
+        .admission-portal-url {
+            font-size: 0.8rem;
+            color: var(--slate-500);
+            text-decoration: underline;
+            word-break: break-all;
+        }
+        .admission-modal-secondary-actions {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.75rem;
+            margin-top: 0.2rem;
+            padding-top: 0.65rem;
+            border-top: 1px solid #e2e8f0;
+        }
+        .admission-link-btn {
+            font-size: 0.84rem;
+            font-weight: 600;
+            color: var(--green-900);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .admission-link-btn:hover {
+            text-decoration: underline;
         }
         .notice-modal-btn {
-            background: var(--green-900);
-            color: var(--white);
-            border: none;
-            padding: 0.65rem 1.5rem;
-            font-size: 0.9rem;
+            background: transparent;
+            color: var(--slate-500);
+            border: 1px solid #cbd5e1;
+            padding: 0.45rem 1rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            border-radius: 2px;
+            border-radius: 999px;
             cursor: pointer;
-            transition: background 0.2s ease;
+            transition: all 0.2s ease;
         }
         .notice-modal-btn:hover {
-            background: #5d2226;
+            background: var(--slate-200);
+            color: var(--slate-900);
+        }
+        .pill.admissions-check {
+            background: linear-gradient(135deg, #198754 0%, #146c43 100%);
+            color: var(--white);
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        @media (max-width: 520px) {
+            .notice-modal-hero { padding: 1.35rem 1.2rem 1.15rem; }
+            .notice-modal-hero h3 { font-size: 1.15rem; }
+            .notice-modal-body { padding: 1.1rem 1.15rem; }
+            .notice-modal-footer { padding: 0.9rem 1.15rem 1.15rem; }
         }
     </style>
 </head>
 <body>
-    <!-- Notice Modal Popup -->
-    <div class="notice-modal-overlay" id="noticeModal">
+    <!-- Stylish Admissions List Modal Popup -->
+    <div class="notice-modal-overlay" id="noticeModal" role="dialog" aria-modal="true" aria-labelledby="admissionsModalTitle">
         <div class="notice-modal">
-            <div class="notice-modal-header">
-                <i class="fas fa-exclamation-triangle"></i>
-                <h3>Important Admission Notice</h3>
+            <div class="notice-modal-hero">
+                <button type="button" class="notice-modal-close" onclick="closeNoticeModal()" aria-label="Close modal">
+                    <i class="fas fa-times"></i>
+                </button>
+                <div class="notice-modal-badge">
+                    <span class="pulse-dot"></span>
+                    Admissions List Portal
+                </div>
+                <div class="notice-modal-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h3 id="admissionsModalTitle">Check Admissions List</h3>
+                <p>Joseph Sarwuan Tarka University, Makurdi (JOSTUM)</p>
             </div>
             <div class="notice-modal-body">
-                <?php echo nl2br(htmlspecialchars($notice['message'] ?? 'Applicants who have not finished their applications should do so before 3rd of September, 2026. New application or new account creation is closed.')); ?>
+                <div class="admission-modal-steps">
+                    <div class="admission-modal-step">
+                        <span class="admission-step-num">1</span>
+                        <div>Click <strong>&ldquo;Click to Check Admissions List&rdquo;</strong> below to open the official JOSTUM (UAM) Applicant Portal.</div>
+                    </div>
+                    <div class="admission-modal-step">
+                        <span class="admission-step-num">2</span>
+                        <div>Type your <strong>Application Number</strong> (e.g. <code>APP/IPESS/2026/XXXX</code>) into the <strong>JAMB Reg. No./Reg No</strong> field.</div>
+                    </div>
+                    <div class="admission-modal-step">
+                        <span class="admission-step-num">3</span>
+                        <div>Click <strong>Sign in</strong> to check your admission status and proceed with your admission steps.</div>
+                    </div>
+                </div>
+                <?php if (!empty($notice['message'])): ?>
+                <div class="admission-modal-notice">
+                    <i class="fas fa-bullhorn"></i>
+                    <div>
+                        <strong>Notice:</strong>
+                        <?php echo nl2br(htmlspecialchars($notice['message'])); ?>
+                    </div>
+                </div>
+                <?php endif; ?>
             </div>
             <div class="notice-modal-footer">
-                <button class="notice-modal-btn" onclick="closeNoticeModal()">Acknowledge & Close</button>
+                <a class="admission-cta-btn" href="https://myportal.uam.edu.ng/applicantLogin" target="_blank" rel="noopener noreferrer">
+                    <i class="fas fa-external-link-alt"></i>
+                    <span>Click to Check Admissions List</span>
+                </a>
+                <a class="admission-portal-url" href="https://myportal.uam.edu.ng/applicantLogin" target="_blank" rel="noopener noreferrer">
+                    https://myportal.uam.edu.ng/applicantLogin
+                </a>
+                <div class="admission-modal-secondary-actions">
+                    <a class="admission-link-btn" href="<?php echo htmlspecialchars($isLoggedInStudent ? 'dashboard.php' : 'login.php'); ?>">
+                        <i class="fas fa-id-card"></i>
+                        <?php echo $isLoggedInStudent ? 'View My Application Number' : 'Login to View Application Number'; ?>
+                    </a>
+                    <button type="button" class="notice-modal-btn" onclick="closeNoticeModal()">Close</button>
+                </div>
             </div>
         </div>
     </div>
@@ -405,6 +633,9 @@ if ($isLoggedInStudent) {
                 <h1><?php echo htmlspecialchars($heroContent['title']); ?></h1>
                 <p><?php echo htmlspecialchars($heroContent['text']); ?></p>
                 <div class="actions">
+                    <button type="button" class="pill admissions-check" onclick="openNoticeModal()">
+                        <i class="fas fa-graduation-cap"></i> Check Admissions List
+                    </button>
                     <a class="pill" href="<?php echo htmlspecialchars($heroContent['primary_url']); ?>"><?php echo htmlspecialchars($heroContent['primary_label']); ?></a>
                     <a class="pill secondary" href="<?php echo htmlspecialchars($heroContent['secondary_url']); ?>"><?php echo htmlspecialchars($heroContent['secondary_label']); ?></a>
                 </div>
@@ -633,6 +864,16 @@ if ($isLoggedInStudent) {
             document.body.style.overflow = ''; // Restore background scroll
         }
 
+        // Close modal when clicking outside or pressing Escape
+        noticeModal?.addEventListener('click', (e) => {
+            if (e.target === noticeModal) closeNoticeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && noticeModal?.classList.contains('open')) {
+                closeNoticeModal();
+            }
+        });
+
         const menuToggle = document.querySelector('.menu-toggle');
         const nav = document.querySelector('.nav');
         menuToggle?.addEventListener('click', () => {
@@ -645,10 +886,10 @@ if ($isLoggedInStudent) {
             setTimeout(() => preloader?.classList.add('hidden'), 450);
             
             // Check session storage to show modal once per session
-            if (!sessionStorage.getItem('admissions_notice_shown')) {
+            if (!sessionStorage.getItem('admissions_list_modal_shown')) {
                 setTimeout(() => {
                     openNoticeModal();
-                    sessionStorage.setItem('admissions_notice_shown', 'true');
+                    sessionStorage.setItem('admissions_list_modal_shown', 'true');
                 }, 800);
             }
         });
